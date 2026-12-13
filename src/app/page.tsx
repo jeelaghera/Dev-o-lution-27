@@ -107,7 +107,7 @@ export default function Home() {
 
           <div className="relative">
             <PlanetTrail />
-            <Stamp />
+            <Stamp spin={false} />
           </div>
         </section>
 
