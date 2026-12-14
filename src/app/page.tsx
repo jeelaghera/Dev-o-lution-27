@@ -1,7 +1,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-
+import { TeamSection } from "@/components/theme/TeamSection";
 import { Countdown } from "@/components/Countdown";
 import { EvolveWord } from "@/components/EvolveWord";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -260,6 +260,8 @@ export default function Home() {
             </Link>
           </div>
         </section>
+        {/* ================= TEAM SECTION ================= */}
+<TeamSection />
       </main>
 
       {/* ================= FOOTER ================= */}
