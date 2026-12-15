@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Loader } from "@/components/theme/Loader";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 const grotesk = Space_Grotesk({
   variable: "--font-grotesk",
@@ -26,9 +27,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${grotesk.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Loader />
-        {children}
-      </body>
+  <ScrollProgress />
+  <Loader />
+  {children}
+</body>
     </html>
   );
 }
