@@ -26,6 +26,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${grotesk.variable} ${geistMono.variable} dark h-full antialiased`}
     >
+      <head>
+  <style>{`
+    * {
+      cursor: url('https://cdn.cursors-4u.net/previews/rocket-ship-7cdb857c-32.webp') 32 32, auto !important;
+    }
+  `}</style>
+</head>
       <body className="min-h-full flex flex-col">
   <ScrollProgress />
   <Loader />
