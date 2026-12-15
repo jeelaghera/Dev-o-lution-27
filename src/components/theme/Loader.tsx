@@ -2,11 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { BufferGeometry, Group, Material } from "three";
-
-// false = Version A: reveal after rocket exits
-// true  = Version B: reveal during rocket take-off
-const REVEAL_DURING_FLIGHT = false;
+import type { BufferGeometry, Group } from "three";
 
 export function Loader() {
   const root = useRef<HTMLDivElement>(null);
@@ -20,12 +16,35 @@ export function Loader() {
     const x = canvas?.getContext("2d");
 
     let raf = 0;
+    let frameScheduled = false;
     let cancelled = false;
+    let finished = false;
+    let initialized = false;
+    let forceComplete = false;
     let cleanup = () => {};
+    let timeout = 0;
+
+    let frame: (now: number) => void;
 
     const finish = () => {
+      if (finished) return;
+
+      finished = true;
+      clearTimeout(timeout);
       cancelAnimationFrame(raf);
+      frameScheduled = false;
       setDone(true);
+    };
+
+    const scheduleFrame = () => {
+      if (!frameScheduled && !cancelled && !finished) {
+        frameScheduled = true;
+
+        raf = requestAnimationFrame((now) => {
+          frameScheduled = false;
+          frame(now);
+        });
+      }
     };
 
     if (
@@ -39,29 +58,48 @@ export function Loader() {
     }
 
     let loaded = document.readyState === "complete";
-    const onLoad = () => (loaded = true);
+    let fontsReady = false;
+
+    const onLoad = () => {
+      loaded = true;
+    };
 
     window.addEventListener("load", onLoad);
     host.addEventListener("click", finish);
 
+    // 15-second fallback if resources never finish loading.
+    timeout = window.setTimeout(() => {
+      if (initialized) {
+        forceComplete = true;
+        scheduleFrame();
+      } else {
+        finish();
+      }
+    }, 15000);
+
+    document.fonts.ready.then(() => {
+      fontsReady = true;
+    });
+
+    const images = Array.from(document.images).filter(
+      (img) => img.loading !== "lazy"
+    );
+
     import("three")
       .then((THREE) => {
-        if (cancelled) return;
+        if (cancelled || finished) return;
 
-        const W = host.clientWidth;
-        const H = host.clientHeight;
-        const cy = H / 2;
-        const cx = W / 2;
-
-        canvas.width = W;
-        canvas.height = H;
+        let W = Math.max(1, host.clientWidth);
+        let H = Math.max(1, host.clientHeight);
+        let cx = W / 2;
+        let cy = H / 2;
 
         const renderer = new THREE.WebGLRenderer({
           alpha: true,
           antialias: true,
         });
 
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(W, H);
 
         const gl = renderer.domElement;
@@ -85,18 +123,25 @@ export function Loader() {
         scene.add(tilt);
         tilt.add(rocket);
 
-        const unit = Math.max(
-          0.5,
-          Math.min(
-            1.2,
-            Math.max(0.8, Math.min(W / 650, H / 400)),
-            (H - 150) / 340
-          )
-        );
+        let unit = 1;
+        let lift = 80;
 
-        tilt.scale.setScalar(unit);
+        const updateScale = () => {
+          unit = Math.max(
+            0.5,
+            Math.min(
+              1.2,
+              Math.max(0.8, Math.min(W / 650, H / 400)),
+              (H - 150) / 340
+            )
+          );
 
-        const lift = 40 + 40 * unit;
+          lift = 40 + 40 * unit;
+          tilt.scale.setScalar(unit);
+        };
+
+        updateScale();
+
         rocket.position.y = 9;
 
         const add = (
@@ -186,16 +231,17 @@ export function Loader() {
           return { ...l, mesh };
         });
 
-        // Background stars
-        const stars = Array.from(
-          { length: 110 },
-          () => [
+        // Background stars - original starfield preserved
+        const createStars = () =>
+          Array.from({ length: 110 }, () => [
             Math.random() * W,
             Math.random() * H,
             Math.random() * 1.4 + 0.3,
-          ]
-        );
+          ]);
 
+        let stars = createStars();
+
+        // Loading and animation state
         let last: number | undefined;
         let start: number | undefined;
         let shown = 0;
@@ -208,27 +254,57 @@ export function Loader() {
         const FLIGHT_DURATION = 1.15;
         const FADE_DURATION = 0.85;
 
-        let fontsReady = false;
-        document.fonts.ready.then(() => (fontsReady = true));
+        const updateStatusPosition = () => {
+          const lineY = Math.min(
+            cy - lift + 210 * unit + 16,
+            H - 104
+          );
 
-        const images = Array.from(document.images).filter(
-          (img) => img.loading !== "lazy"
-        );
+          if (status.current) {
+            status.current.style.top = `${lineY}px`;
+          }
+        };
 
-        const lineY = Math.min(
-          cy - lift + 210 * unit + 16,
-          H - 104
-        );
+        // Responsive canvas and camera updates
+        const resize = () => {
+          if (cancelled || finished) return;
 
-        if (status.current) {
-          status.current.style.top = `${lineY}px`;
-        }
+          W = Math.max(1, host.clientWidth);
+          H = Math.max(1, host.clientHeight);
+
+          cx = W / 2;
+          cy = H / 2;
+
+          canvas.width = W;
+          canvas.height = H;
+
+          renderer.setSize(W, H);
+
+          camera.aspect = W / H;
+          camera.position.z = cy / Math.tan((Math.PI * 25) / 180);
+          camera.updateProjectionMatrix();
+
+          updateScale();
+
+          stars = createStars();
+          updateStatusPosition();
+        };
+
+        window.addEventListener("resize", resize);
+        updateStatusPosition();
 
         cleanup = () => {
+          window.removeEventListener("resize", resize);
+
           scene.traverse((o) => {
             if (o instanceof THREE.Mesh) {
               o.geometry.dispose();
-              (o.material as Material).dispose();
+
+              const materials = Array.isArray(o.material)
+                ? o.material
+                : [o.material];
+
+              materials.forEach((material) => material.dispose());
             }
           });
 
@@ -238,37 +314,36 @@ export function Loader() {
           gl.remove();
         };
 
-        const frame = (now: number) => {
+        initialized = true;
+
+        frame = (now: number) => {
+          if (cancelled || finished) return;
+
           start ??= now;
 
           const t = (now - start) / 1000;
           const dt = Math.min(0.05, (now - (last ?? now)) / 1000);
           last = now;
 
-          // Loading progress
+          // Loading progress with timeout fallback
           const ready =
             images.filter((img) => img.complete).length +
             Number(fontsReady) +
             Number(loaded);
 
-          const real = (ready / (images.length + 2)) * 100;
+          const real = forceComplete
+            ? 100
+            : (ready / (images.length + 2)) * 100;
 
-          shown = Math.min(real, shown + dt * 18);
+          shown = forceComplete
+            ? 100
+            : Math.min(real, shown + dt * 18);
 
           if (t >= HOLD) {
             from ??= Math.min(shown, 90);
           }
 
-          // Original inward journey progress
-          const k =
-            from === undefined
-              ? 0
-              : Math.min(
-                  1,
-                  Math.max(0, (shown - from) / (100 - from))
-                );
-
-          // Start the ending sequence after loading
+          // Start ending sequence reliably at 100%
           if (shown >= 100) {
             completedAt ??= now;
           }
@@ -297,10 +372,8 @@ export function Loader() {
 
           const flightStart = PAUSE + TURN_DURATION;
 
-          // Choose when the loader fades
-          const fadeStart = REVEAL_DURING_FLIGHT
-            ? flightStart
-            : flightStart + FLIGHT_DURATION;
+          // Rocket exits before loader fades
+          const fadeStart = flightStart + FLIGHT_DURATION;
 
           const fade = Math.min(
             1,
@@ -315,8 +388,7 @@ export function Loader() {
 
           host.style.opacity = String(1 - fade);
 
-          const totalDuration =
-            fadeStart + FADE_DURATION;
+          const totalDuration = fadeStart + FADE_DURATION;
 
           if (elapsed >= totalDuration) {
             finish();
@@ -327,8 +399,11 @@ export function Loader() {
           x.fillStyle = "#07080d";
           x.fillRect(0, 0, W, H);
 
-          // Starfield
-          const e = k * k * k;
+          // Original starfield animation
+          const e = Math.pow(
+            Math.min(1, Math.max(0, (shown - (from ?? 0)) / 100)),
+            3
+          );
 
           x.strokeStyle = "#fff";
 
@@ -356,18 +431,24 @@ export function Loader() {
 
           // Original inward movement and shrinking
           const charge = Math.min(1, t / HOLD);
+
+          const k =
+            from === undefined
+              ? 0
+              : Math.min(
+                  1,
+                  Math.max(0, (shown - from) / (100 - from))
+                );
+
           const shake = k ? 0 : Math.sin(t * 35) * (1 + charge * 4);
 
           const size = 1 - 0.6 * k * k * (3 - 2 * k);
           const roam = Math.sin(k * Math.PI) * 0.6;
 
-          const sway =
-            Math.sin(t * 1.7) * 40 * unit * roam;
+          const sway = Math.sin(t * 1.7) * 40 * unit * roam;
+          const bob = (1 - Math.cos(t * 3.1)) * 11 * unit * roam;
 
-          const bob =
-            (1 - Math.cos(t * 3.1)) * 11 * unit * roam;
-
-          // Upward flight begins after the direction change
+          // Upward flight
           const upwardTravel = smoothFlight * (H + 500);
 
           tilt.position.set(
@@ -376,27 +457,26 @@ export function Loader() {
             -camera.position.z * (1 / size - 1)
           );
 
-          // Original inward-facing angle gradually returns upright
+          // Direction change
           tilt.rotation.z =
             -Math.cos(t * 1.7) * 0.22 * roam * (1 - smoothTurn);
 
           tilt.rotation.x =
-            -0.45 - Math.min(1, k * 1.5) * 0.8 * (1 - smoothTurn);
+            -0.45 -
+            Math.min(1, k * 1.5) * 0.8 * (1 - smoothTurn);
 
-          // Original spinning, settling before take-off
+          // Original spinning
           rocket.rotation.y =
             Math.sin(t * 1.7) * 0.6 * (1 - k) +
             k * k * Math.PI * 4 * (1 - smoothTurn);
 
-          // Flame grows stronger during take-off
-          const power =
-            0.25 + 0.75 * charge + smoothFlight * 0.8;
+          // Stronger flame during take-off
+          const power = 0.25 + 0.75 * charge + smoothFlight * 0.8;
 
           layers.forEach((l, i) => {
             const flicker = Math.sin(t * 11 + i * 1.7) * 0.05;
 
-            const length =
-              0.6 + power * 0.7 + smoothFlight * 0.8;
+            const length = 0.6 + power * 0.7 + smoothFlight * 0.8;
 
             l.mesh.scale.set(
               l.width * (0.8 + power * 0.2) * (1 - flicker),
@@ -404,22 +484,23 @@ export function Loader() {
               1
             );
 
-            l.mesh.rotation.z =
-              Math.sin(t * 7 + i * 2.1) * 0.035;
+            l.mesh.rotation.z = Math.sin(t * 7 + i * 2.1) * 0.035;
           });
 
           renderer.render(scene, camera);
 
-          raf = requestAnimationFrame(frame);
+          scheduleFrame();
         };
 
-        raf = requestAnimationFrame(frame);
+        scheduleFrame();
       })
       .catch(finish);
 
     return () => {
       cancelled = true;
+      finished = true;
 
+      clearTimeout(timeout);
       cancelAnimationFrame(raf);
 
       window.removeEventListener("load", onLoad);
