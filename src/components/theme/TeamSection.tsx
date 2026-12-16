@@ -36,7 +36,7 @@ export function TeamSection() {
   return (
     <section
       id="team"
-      className="relative mx-auto w-full max-w-5xl scroll-mt-28 overflow-hidden px-5 py-24"
+      className="relative mx-auto w-full max-w-5xl scroll-mt-28 overflow-hidden px-5 py-12 sm:py-24"
     >
       {/* Decorative orbital rings */}
       <div
@@ -49,7 +49,7 @@ export function TeamSection() {
       />
 
       {/* Heading */}
-      <div className="relative z-10 mb-14">
+      <div className="relative z-10 mb-8 sm:mb-14">
         <h2 className="text-5xl font-black uppercase leading-[0.9] tracking-tight sm:text-7xl">
           OUR
           <br />
@@ -62,7 +62,7 @@ export function TeamSection() {
         {TEAMS.map((team) => (
           <article
             key={team.name}
-            className={`group relative min-h-48 overflow-hidden border-2 border-[#f6f3ea]/80 bg-[#15171f] p-6 transition-all duration-300 hover:-translate-y-2 sm:p-8 ${team.className}`}
+            className={`group relative min-h-28 overflow-hidden border-2 border-[#f6f3ea]/80 bg-[#15171f] p-6 sm:min-h-48 transition-all duration-300 hover:-translate-y-2 sm:p-8 ${team.className}`}
             style={{
               boxShadow: `6px 6px 0 ${team.color}`,
             }}

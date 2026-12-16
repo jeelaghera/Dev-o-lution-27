@@ -11,14 +11,12 @@ import {
   Users,
 } from "lucide-react";
 import { Marquee } from "@/components/theme/Marquee";
-import { PlanetTrail } from "@/components/theme/PlanetTrail";
-import { SidewaysRail } from "@/components/theme/SidewaysRail";
 import { SiteFooter } from "@/components/theme/SiteFooter";
 import { SiteNav } from "@/components/theme/SiteNav";
-import { Stamp } from "@/components/theme/Stamp";
+import { HeroPlanet } from "@/components/theme/HeroPlanet";
 import { Starfield } from "@/components/theme/Starfield";
 import { BouncyText } from "@/components/theme/BouncyText";
-import { TrackTicket } from "@/components/theme/TrackTicket";
+import { TrackObjects } from "@/components/theme/TrackObjects";
 import { StickerBoard } from "@/components/speaker-manual/StickerBoard";
 import { BLUE, GREEN, RED, TRACKS, YELLOW } from "@/lib/event";
 
@@ -88,7 +86,8 @@ const BENEFITS = [
   },
 ];
 
-const H2 = "text-4xl font-bold uppercase leading-none tracking-tight sm:text-6xl";
+const H2 =
+  "text-3xl font-bold uppercase leading-none tracking-tight [overflow-wrap:anywhere] min-[400px]:text-4xl sm:text-6xl";
 const WRAP = "mx-auto w-full max-w-5xl px-5";
 
 export default function SpeakerManual() {
@@ -99,14 +98,14 @@ export default function SpeakerManual() {
 
       <main>
         <section
-          className={`${WRAP} grid min-h-[calc(100dvh-6rem)] items-center gap-10 py-14 lg:grid-cols-[3fr_2fr]`}
+          className={`${WRAP} grid items-center gap-10 py-8 sm:gap-12 sm:py-14 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-[3fr_2fr]`}
         >
           <div>
             <p className="inline-block -rotate-3 border-3 border-black bg-[#ea4335] px-4 py-2 font-bold text-black shadow-[5px_5px_0_#f6f3ea]">
               Calling all speakers
             </p>
-            <h1 className="mt-8">
-              <span className="block text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-6xl">
+            <h1 className="mt-6 sm:mt-8">
+              <span className="block text-3xl font-bold uppercase leading-[1.05] tracking-tight min-[400px]:text-4xl sm:text-6xl">
                 <BouncyText text="Share your expertise at" />
               </span>
               <Image
@@ -117,28 +116,25 @@ export default function SpeakerManual() {
                 preload
                 className="mt-5 h-auto w-full max-w-xl invert"
               />
-              <span className="extrude mt-3 block text-6xl font-bold text-[#fbbc05] sm:text-8xl">
+              <span className="extrude mt-3 block text-5xl font-bold text-[#fbbc05] min-[400px]:text-6xl sm:text-8xl">
                 2027
               </span>
             </h1>
-            <p className="tape relative mt-10 inline-block max-w-md rotate-1 bg-[#f6f3ea] px-6 py-4 text-lg font-bold text-black shadow-[7px_7px_0_#34a853] sm:text-xl">
+            <p className="tape relative mt-8 inline-block max-w-md rotate-1 bg-[#f6f3ea] px-5 py-4 text-base min-[400px]:text-lg sm:mt-10 sm:px-6 font-bold text-black shadow-[7px_7px_0_#34a853] sm:text-xl">
               Inspire 500+ developers and shape the future of technology
             </p>
           </div>
-          <div className="relative">
-            <PlanetTrail />
-            <Stamp />
-          </div>
+          <HeroPlanet />
         </section>
 
         <Marquee items={TRACKS.map(({ name }) => name)} />
 
-        <section className={`${WRAP} py-20`}>
-          <div className="tape relative border-3 border-black bg-[#f6f3ea] p-6 text-black shadow-[12px_12px_0_#ea4335] sm:p-12">
-            <h2 className={`${H2} inline-block -rotate-1 bg-[#0c0d12] px-4 py-3 text-[#f6f3ea]`}>
+        <section className={`${WRAP} py-12 sm:py-20`}>
+          <div className="tape relative border-3 border-black bg-[#f6f3ea] p-5 text-black shadow-[8px_8px_0_#ea4335] sm:p-12 sm:shadow-[12px_12px_0_#ea4335]">
+            <h2 className={`${H2} inline-block -rotate-1 bg-[#0c0d12] px-3 py-2 text-[#f6f3ea] sm:px-4 sm:py-3`}>
               Your expertise matters
             </h2>
-            <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed sm:text-xl">
+            <div className="mt-6 max-w-3xl space-y-5 text-base leading-relaxed min-[400px]:text-lg sm:mt-8 sm:text-xl">
               <p>
                 Dev-o-lution 2027 is seeking exceptional speakers like you to{" "}
                 <mark className="bg-[#fbbc05] px-1">inspire, educate, and lead</mark> our
@@ -155,7 +151,7 @@ export default function SpeakerManual() {
           </div>
         </section>
 
-        <section className={`${WRAP} py-20 text-center`}>
+        <section className={`${WRAP} py-12 text-center sm:py-20`}>
           <h2 className={H2}>Your audience</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-[#f6f3ea]/80">
             You&apos;ll be presenting to an eager audience of passionate technologists,
@@ -168,26 +164,26 @@ export default function SpeakerManual() {
             {AUDIENCE.map(({ who, Icon, color, tilt }) => (
               <li
                 key={who}
-                className={`${tilt} flex items-center gap-3 border-3 border-black px-5 py-4 text-left text-lg font-bold text-black shadow-[6px_6px_0_#f6f3ea] pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing sm:text-xl`}
+                className={`${tilt} flex items-center gap-3 border-3 border-black px-4 py-3 text-left text-base font-bold max-[479px]:w-full sm:px-5 sm:py-4 sm:text-lg text-black shadow-[6px_6px_0_#f6f3ea] pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing sm:text-xl`}
                 style={{ background: color }}
               >
-                <Icon aria-hidden className="size-7 shrink-0" />
+                <Icon aria-hidden className="size-6 shrink-0 sm:size-7" />
                 {who}
               </li>
             ))}
           </StickerBoard>
         </section>
 
-        <section id="formats" className={`${WRAP} scroll-mt-28 py-20`}>
+        <section id="formats" className={`${WRAP} scroll-mt-28 py-12 sm:py-20`}>
           <h2 className={H2}>Session formats</h2>
-          <div className="mt-10 border-3 border-[#f6f3ea] bg-[#15171f] p-6 shadow-[12px_12px_0_#34a853] sm:p-10">
-            <ul className="space-y-12">
+          <div className="mt-8 border-3 border-[#f6f3ea] bg-[#15171f] p-5 shadow-[8px_8px_0_#34a853] sm:mt-10 sm:p-10 sm:shadow-[12px_12px_0_#34a853]">
+            <ul className="space-y-10 sm:space-y-12">
               {FORMATS.map(({ name, min, max, color, text }) => (
                 <li key={name}>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h3 className="text-2xl font-bold sm:text-3xl">{name}</h3>
                     <p
-                      className="rotate-2 border-3 border-black px-3 py-1 text-lg font-bold tabular-nums text-black"
+                      className="rotate-2 border-3 border-black px-3 py-1 text-base font-bold sm:text-lg tabular-nums text-black"
                       style={{ background: color }}
                     >
                       <span className="sr-only">Duration: </span>
@@ -209,7 +205,7 @@ export default function SpeakerManual() {
                 </li>
               ))}
             </ul>
-            <div aria-hidden className="relative mt-3 h-6 font-bold tabular-nums text-[#f6f3ea]/70">
+            <div aria-hidden className="relative mt-3 h-6 text-sm font-bold tabular-nums sm:text-base text-[#f6f3ea]/70">
               {TICKS.map((t) => (
                 <span
                   key={t}
@@ -226,31 +222,19 @@ export default function SpeakerManual() {
           </div>
         </section>
 
-        <div id="tracks">
-          <SidewaysRail
-            heading={
-              <>
-                <h2 className={H2}>Conference tracks</h2>
-                <p className="mt-5 max-w-2xl text-lg text-[#f6f3ea]/80">
-                  Choose the track that aligns with your expertise. We welcome
-                  innovative topics and fresh perspectives within these domains:
-                </p>
-              </>
-            }
-          >
-            {TRACKS.map(({ name, about, Icon, color }) => (
-              <TrackTicket key={name} name={name} line={about} Icon={Icon} color={color} />
-            ))}
-          </SidewaysRail>
-        </div>
+        <TrackObjects
+          eyebrow="Pick your stage"
+          title="Conference tracks"
+          description="Choose the track that aligns with your expertise. We welcome innovative topics and fresh perspectives within these domains."
+        />
 
-        <section id="benefits" className={`${WRAP} scroll-mt-28 py-20`}>
+        <section id="benefits" className={`${WRAP} scroll-mt-28 py-12 sm:py-20`}>
           <h2 className={H2}>Speaker benefits</h2>
-          <ul className="mt-14 grid gap-10 md:grid-cols-3 md:gap-7">
+          <ul className="mt-12 grid gap-10 sm:mt-14 md:grid-cols-3 md:gap-7">
             {BENEFITS.map(({ title, text, Icon, color, tilt }) => (
               <li
                 key={title}
-                className={`${tilt} relative border-3 border-[#f6f3ea] bg-[#15171f] px-6 pb-8 pt-12`}
+                className={`${tilt} relative border-3 border-[#f6f3ea] bg-[#15171f] px-5 pb-7 pt-11 sm:px-6 sm:pb-8 sm:pt-12`}
                 style={{ boxShadow: `9px 9px 0 ${color}` }}
               >
                 <span

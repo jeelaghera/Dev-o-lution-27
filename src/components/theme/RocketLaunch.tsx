@@ -29,7 +29,7 @@ export function RocketLaunch() {
     <button
       type="button"
       onClick={launch}
-      className="group flex cursor-pointer items-center gap-3 border-3 border-black bg-[#ea4335] px-6 py-3 text-xl font-bold text-black shadow-[6px_6px_0_#f6f3ea] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#f6f3ea]"
+      className="group flex cursor-pointer items-center gap-3 border-3 border-black bg-[#ea4335] px-5 py-3 text-lg font-bold text-black min-[360px]:px-6 min-[360px]:text-xl shadow-[6px_6px_0_#f6f3ea] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#f6f3ea]"
     >
       <span ref={rocket} aria-hidden className="relative z-40">
         <Rocket className="size-7 -rotate-45 group-hover:animate-bounce" />

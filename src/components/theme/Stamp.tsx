@@ -1,10 +1,10 @@
-/** Round stamp that sits beside the planet; spins by default. */
-export function Stamp({ spin = true }: { spin?: boolean }) {
+/** Static round "Devolution '27" badge. Place inside a `relative` box; it sits on its top-left corner. */
+export function Stamp() {
   return (
     <svg
       viewBox="0 0 160 160"
       aria-hidden
-      className={`${spin ? "stamp " : ""}absolute -left-2 -top-6 size-28 sm:size-32`}
+      className="pointer-events-none absolute -left-3 -top-5 size-24 max-sm:hidden sm:-left-2 sm:-top-6 sm:size-28 lg:size-32"
     >
       <circle cx="80" cy="80" r="78" fill="#ea4335" stroke="#000" strokeWidth="3" />
       <circle cx="80" cy="80" r="44" fill="#0c0d12" stroke="#000" strokeWidth="3" />

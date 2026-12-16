@@ -158,35 +158,10 @@
   background-image: repeating-linear-gradient(-45deg, currentColor 0 5px, transparent 5px 11px);
 }
 
-/* ticket with a notch punched in each side at the perforation (62% down) */
-.ticket {
-  mask:
-    radial-gradient(circle at 0 62%, transparent 14px, #000 15px) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 62%, transparent 14px, #000 15px) right / 51% 100% no-repeat;
-}
-.barcode {
-  background: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px, #000 5px 6px,
-    transparent 6px 11px, #000 11px 16px, transparent 16px 19px);
-}
-
-.rail-section { max-width: 64rem; margin-inline: auto; padding: 5rem 1.25rem; }
-.rail { display: grid; gap: 1.75rem; margin-top: 2.5rem; }
-@media (min-width: 640px) {
-  .rail { grid-template-columns: 1fr 1fr; }
-}
-/* Keep in sync with SIDEWAYS in SidewaysRail.tsx */
-@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .rail-section { min-height: 100vh; padding-block: 7rem 2rem; }
-  .rail-view { overflow: hidden; }
-  .rail { display: flex; width: max-content; margin-top: 1rem; padding: 1rem 1rem 1.5rem 0.5rem; }
-  .rail > li { width: 18rem; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .marquee { animation: marquee 40s linear infinite; }
   .orbit { animation: orbit 9s linear infinite; }
-  .stamp { animation: orbit 18s linear infinite; }
   .letter { animation: drop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
   .blink { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
 }

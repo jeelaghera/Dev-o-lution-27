@@ -9,9 +9,8 @@ import { PhotoWall } from "@/components/PhotoWall";
 import { AboutSection } from "@/components/theme/AboutSection";
 import { FlightPath } from "@/components/home/FlightPath";
 import { BouncyText } from "@/components/theme/BouncyText";
-import { PlanetTrail } from "@/components/theme/PlanetTrail";
 import { SiteNav } from "@/components/theme/SiteNav";
-import { Stamp } from "@/components/theme/Stamp";
+import { HeroPlanet } from "@/components/theme/HeroPlanet";
 import { Starfield } from "@/components/theme/Starfield";
 import { Marquee } from "@/components/theme/Marquee";
 import { SiteFooter } from "@/components/theme/SiteFooter";
@@ -52,7 +51,7 @@ const TIMELINE = [
 const H2 =
   "text-4xl font-bold uppercase leading-none tracking-tight sm:text-6xl";
 
-const WRAP = "mx-auto w-full max-w-5xl scroll-mt-28 px-5 py-20";
+const WRAP = "mx-auto w-full max-w-5xl scroll-mt-28 px-5 py-12 sm:py-20";
 
 export default function Home() {
   return (
@@ -63,8 +62,8 @@ export default function Home() {
 
       <main>
         {/* ================= HERO SECTION ================= */}
-        <section className="mx-auto grid min-h-[calc(100dvh-6rem)] w-full max-w-5xl items-center gap-12 px-5 py-8 lg:grid-cols-[3fr_2fr]">
-          <div className="flex flex-col items-start gap-6">
+        <section className="mx-auto grid w-full max-w-5xl items-center gap-10 px-5 py-8 sm:gap-12 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-[3fr_2fr]">
+          <div className="flex min-w-0 flex-col items-center gap-6 text-center sm:items-start sm:text-left">
             <p className="inline-block -rotate-3 border-3 border-black bg-[#ea4335] px-4 py-2 font-bold text-black shadow-[5px_5px_0_#f6f3ea]">
               GDG DAU presents
             </p>
@@ -76,10 +75,10 @@ export default function Home() {
                 width={1875}
                 height={320}
                 preload
-                className="h-auto w-full max-w-xl invert"
+                className="mx-auto h-auto w-full max-w-xl invert sm:mx-0"
               />
 
-              <span className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <span className="mt-3 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:justify-start">
                 <span className="extrude text-6xl font-bold text-[#fbbc05] sm:text-7xl">
                   2027
                 </span>
@@ -97,7 +96,7 @@ export default function Home() {
             <button
               type="button"
               disabled
-              className="cursor-not-allowed border-3 border-dashed border-[#f6f3ea]/70 px-6 py-3 text-lg font-bold text-[#f6f3ea]/80"
+              className="cursor-not-allowed border-3 border-dashed border-[#f6f3ea]/70 px-5 py-3 text-base font-bold text-[#f6f3ea]/80 min-[360px]:px-6 min-[360px]:text-lg"
             >
               Registration opening soon
             </button>
@@ -105,10 +104,7 @@ export default function Home() {
             <SocialLinks />
           </div>
 
-          <div className="relative">
-            <PlanetTrail />
-            <Stamp spin={false} />
-          </div>
+          <HeroPlanet />
         </section>
 
         {/* ================= MARQUEE ================= */}
@@ -126,7 +122,7 @@ export default function Home() {
         {/* ================= TIMELINE ================= */}
         <section id="timeline" className={WRAP}>
           {/* Heading */}
-          <div className="mb-16">
+          <div className="mb-8 sm:mb-16">
             <p className="mb-4 inline-block -rotate-2 border-2 border-black bg-[#fbbc05] px-4 py-2 font-bold uppercase text-black shadow-[4px_4px_0_#f6f3ea]">
               Our journey begins
             </p>
@@ -143,7 +139,7 @@ export default function Home() {
 
           {/* Rocket Timeline */}
           <FlightPath>
-            <ol className="relative space-y-16 pb-12 pt-8 md:space-y-24">
+            <ol className="relative space-y-10 pb-10 pt-4 sm:space-y-16 sm:pb-12 sm:pt-8 md:space-y-24">
               {TIMELINE.map(({ title, when, text, color }, index) => (
                 <li
                   key={title}
@@ -236,25 +232,25 @@ export default function Home() {
         <section id="speakers" className={WRAP}>
           <h2 className={H2}>The lineup</h2>
 
-          <div className="mt-10 flex flex-col items-center gap-5 border-3 border-dashed border-[#f6f3ea]/60 bg-[#15171f] px-6 py-12 text-center">
+          <div className="mt-8 flex flex-col items-center gap-4 border-3 border-dashed border-[#f6f3ea]/60 bg-[#15171f] px-5 py-8 text-center sm:mt-10 sm:gap-5 sm:px-6 sm:py-12">
             <p
               aria-hidden
-              className="extrude text-8xl font-bold text-[#fbbc05]"
+              className="extrude text-7xl font-bold text-[#fbbc05] sm:text-8xl"
             >
               ?
             </p>
 
-            <h3 className="text-3xl font-bold">
+            <h3 className="text-2xl font-bold sm:text-3xl">
               Our 2027 speakers are still in orbit
             </h3>
 
-            <p className="max-w-md text-lg text-[#f6f3ea]/80">
+            <p className="max-w-md text-base text-[#f6f3ea]/80 sm:text-lg">
               The lineup will appear here once it is announced.
             </p>
 
             <Link
               href="/speaker-manual"
-              className="border-3 border-black bg-[#34a853] px-6 py-3 text-xl font-bold text-black shadow-[6px_6px_0_#f6f3ea] hover:-translate-y-1"
+              className="border-3 border-black bg-[#34a853] px-5 py-3 text-lg font-bold text-black shadow-[6px_6px_0_#f6f3ea] hover:-translate-y-1 sm:px-6 sm:text-xl"
             >
               Want to speak? Read the speaker manual
             </Link>

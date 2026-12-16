@@ -128,7 +128,7 @@ export function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative isolate overflow-hidden bg-[#0c0d12] px-6 py-28 text-[#f6f3ea] sm:px-10 sm:py-36"
+      className="relative isolate overflow-hidden bg-[#0c0d12] px-5 py-12 text-[#f6f3ea] sm:px-10 sm:py-28 lg:py-36"
     >
       {/* Yellow liquid animation layer */}
       <div
@@ -171,11 +171,11 @@ export function AboutSection() {
 
       <div
         ref={contentRef}
-        className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20"
+        className="relative mx-auto grid max-w-6xl items-center gap-8 sm:gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20"
       >
         {/* Left: About heading */}
         <div className="relative">
-          <p className="mb-6 text-xs font-bold uppercase tracking-[0.4em] text-[#fbbc05]">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-[#fbbc05] sm:mb-6">
             Get to know us
           </p>
 
@@ -185,14 +185,14 @@ export function AboutSection() {
             <span className="text-[#fbbc05]">US.</span>
           </h2>
 
-          <p className="mt-8 max-w-md text-sm leading-7 text-white/45 sm:text-base">
+          <p className="mt-5 max-w-md text-sm leading-7 sm:mt-8 text-white/45 sm:text-base">
             Where coding meets chaos and creativity.
           </p>
         </div>
 
         {/* Right: About content */}
         <div className="relative md:pt-10">
-          <div className="mb-7 flex items-center gap-3">
+          <div className="mb-5 flex items-center gap-3 sm:mb-7">
             <span className="h-2 w-2 rounded-full bg-[#34a853]" />
 
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/50">
@@ -200,7 +200,7 @@ export function AboutSection() {
             </p>
           </div>
 
-          <h3 className="mb-6 text-2xl font-bold leading-snug sm:text-3xl">
+          <h3 className="mb-4 text-2xl sm:mb-6 font-bold leading-snug sm:text-3xl">
             More than a conference.
             <span className="text-[#fbbc05]">
               {" "}A place to evolve.
@@ -218,7 +218,7 @@ export function AboutSection() {
             with industry experts and community leaders.
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-10">
             <span className="rounded-full border border-white/10 px-5 py-2 text-xs font-medium text-white/60">
               Workshops
             </span>

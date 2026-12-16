@@ -65,3 +65,10 @@ export const TRACKS = [
     color: GREEN,
   },
 ];
+
+/** Public contact details, shown in the site footer. */
+export const CONTACT = {
+  email: "devolution.gdg.daiict@gmail.com",
+  phone: "+919157891418", // tel: link
+  phoneLabel: "+91 91578 91418",
+};

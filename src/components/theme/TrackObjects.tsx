@@ -4,7 +4,16 @@
 import { useState } from "react";
 import { TRACKS } from "@/lib/event";
 
-export function TrackObjects() {
+/** Fan deck of the event tracks. Shared by the home page and the speaker manual; only the heading text differs. */
+export function TrackObjects({
+  eyebrow = "Explore what\u2019s next",
+  title = "Event tracks",
+  description = "Seven tracks. Endless possibilities. Find your space to explore, experiment and build the future.",
+}: {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+}) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const total = TRACKS.length;
@@ -20,28 +29,27 @@ export function TrackObjects() {
   return (
     <section
       id="tracks"
-      className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-24"
+      className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-12 sm:py-24"
     >
       {/* Heading - original theme maintained */}
-      <div className="mb-12">
+      <div className="mb-8 sm:mb-12">
         <p className="mb-4 inline-block -rotate-2 border-2 border-black bg-[#fbbc05] px-4 py-2 font-bold uppercase text-black shadow-[4px_4px_0_#f6f3ea]">
-          Explore what&apos;s next
+          {eyebrow}
         </p>
 
-        <h2 className="text-4xl font-bold uppercase leading-none tracking-tight sm:text-6xl">
-          Event tracks
+        <h2 className="text-3xl font-bold uppercase leading-none tracking-tight [overflow-wrap:anywhere] min-[400px]:text-4xl sm:text-6xl">
+          {title}
         </h2>
 
-        <p className="mt-5 max-w-2xl text-lg text-[#f6f3ea]/80">
-          Seven tracks. Endless possibilities. Find your space to explore,
-          experiment and build the future.
+        <p className="mt-5 max-w-2xl text-base text-[#f6f3ea]/80 min-[400px]:text-lg">
+          {description}
         </p>
       </div>
 
       {/* Fan Deck */}
       <div className="relative mx-auto w-full max-w-5xl">
 
-        <div className="relative flex h-[430px] items-center justify-center overflow-hidden sm:h-[460px]">
+        <div className="relative flex h-[400px] items-center justify-center overflow-hidden sm:h-[460px]">
 
           {TRACKS.map(({ name, about, pitch, color }, index) => {
 
@@ -60,7 +68,7 @@ export function TrackObjects() {
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Select ${name} track`}
                 aria-pressed={isActive}
-                className="absolute left-1/2 top-1/2 flex h-[340px] w-[min(78vw,320px)] flex-col justify-between border border-white/15 bg-[#15171f] p-6 text-left transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[370px] sm:p-7"
+                className="absolute left-1/2 top-1/2 flex h-[330px] w-[min(78vw,320px)] flex-col justify-between border border-white/15 bg-[#15171f] p-5 text-left transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[370px] sm:p-7"
                 style={{
                   transform: `
                     translate(-50%, -50%)
@@ -78,7 +86,7 @@ export function TrackObjects() {
               >
                 {/* Top section */}
                 <div>
-                  <div className="mb-8 flex items-center justify-between">
+                  <div className="mb-6 flex items-start justify-between gap-3 sm:mb-8">
                     <span
                       className="text-xs font-bold uppercase tracking-[0.18em]"
                       style={{ color }}
@@ -86,12 +94,12 @@ export function TrackObjects() {
                       {about}
                     </span>
 
-                    <span className="text-4xl font-black opacity-[0.12]">
+                    <span className="shrink-0 text-3xl font-black opacity-[0.12] sm:text-4xl">
                       0{index + 1}
                     </span>
                   </div>
 
-                  <h3 className="text-3xl font-bold uppercase leading-[1.05] tracking-tight sm:text-4xl">
+                  <h3 className="text-[1.75rem] font-bold uppercase leading-[1.05] tracking-tight [overflow-wrap:anywhere] min-[400px]:text-3xl sm:text-4xl">
                     {name}
                   </h3>
                 </div>
@@ -139,18 +147,18 @@ export function TrackObjects() {
         </div>
 
         {/* Navigation */}
-        <div className="mt-5 flex items-center justify-between">
+        <div className="mt-5 flex items-center justify-between gap-2">
 
           <button
             type="button"
             onClick={previousTrack}
-            className="border border-white/20 px-5 py-3 text-sm font-bold uppercase transition-all hover:border-[#fbbc05] hover:text-[#fbbc05]"
+            className="shrink-0 border border-white/20 px-3 py-3 text-xs font-bold uppercase transition-all hover:border-[#fbbc05] hover:text-[#fbbc05] sm:px-5 sm:text-sm"
             aria-label="Previous track"
           >
             ← Previous
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {TRACKS.map(({ name }, index) => (
               <button
                 key={name}
@@ -173,7 +181,7 @@ export function TrackObjects() {
           <button
             type="button"
             onClick={nextTrack}
-            className="border border-white/20 px-5 py-3 text-sm font-bold uppercase transition-all hover:border-[#fbbc05] hover:text-[#fbbc05]"
+            className="shrink-0 border border-white/20 px-3 py-3 text-xs font-bold uppercase transition-all hover:border-[#fbbc05] hover:text-[#fbbc05] sm:px-5 sm:text-sm"
             aria-label="Next track"
           >
             Next →

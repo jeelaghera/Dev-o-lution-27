@@ -150,7 +150,7 @@ export function PlanetTrail() {
         aria-hidden
         className="fixed inset-x-0 top-0 z-40 h-1.5 origin-left scale-x-0 bg-[linear-gradient(90deg,#4285f4_25%,#ea4335_25%_50%,#fbbc05_50%_75%,#34a853_75%)]"
       />
-      <div ref={dock} className="mx-auto w-52 text-[#4285f4] sm:w-72 lg:w-full lg:max-w-sm">
+      <div ref={dock} className="w-full text-[#4285f4] max-sm:hidden">
         <Planet />
       </div>
       <div

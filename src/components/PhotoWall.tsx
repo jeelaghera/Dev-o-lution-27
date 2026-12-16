@@ -96,13 +96,13 @@ export function PhotoWall() {
   return (
     <section
       id="photowall"
-      className="relative isolate overflow-hidden px-5 py-24 text-[#f6f3ea] sm:py-32"
+      className="relative isolate overflow-hidden px-5 py-12 text-[#f6f3ea] sm:py-32"
     >
       {/* Ambient lighting */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/15 blur-[140px]" />
 
       {/* Heading */}
-      <div className="relative z-10 mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+      <div className="relative z-10 mx-auto mb-4 max-w-3xl text-center sm:mb-16">
         <p className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-[#34a853] sm:text-sm">
           Where ideas meet innovation
         </p>
@@ -121,7 +121,7 @@ export function PhotoWall() {
 
       {/* 3D rotating photo wall */}
       <div
-        className="relative mx-auto flex h-[420px] w-full max-w-6xl items-center justify-center sm:h-[540px]"
+        className="relative mx-auto flex h-[300px] w-full max-w-6xl items-center justify-center sm:h-[540px]"
         style={{ perspective: "1400px" }}
       >
         <div
