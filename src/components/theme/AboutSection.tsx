@@ -128,7 +128,7 @@ export function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative isolate overflow-hidden bg-[#0c0d12] px-5 py-12 text-[#f6f3ea] sm:px-10 sm:py-28 lg:py-36"
+      className="relative isolate overflow-hidden px-5 py-12 text-[#f6f3ea] sm:px-10 sm:py-28 lg:py-36"
     >
       {/* Yellow liquid animation layer */}
       <div
@@ -166,8 +166,11 @@ export function AboutSection() {
         />
       </div>
 
-      {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[420px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4285f4]/10 blur-[150px]" />
+      {/* Backdrop: solid behind the text, fading out towards the edges and corners so the stars show through */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_closest-side_at_center,rgba(66,133,244,0.1),transparent),radial-gradient(ellipse_farthest-side_at_center,#0c0d12_35%,rgba(12,13,18,0.6)_70%,transparent)]"
+      />
 
       <div
         ref={contentRef}

@@ -85,7 +85,7 @@ export function FlightPath({
       <div
         ref={rocket}
         aria-label="Rocket travelling down the event timeline"
-        className="pointer-events-none absolute left-[18px] z-30 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0c0d12] bg-[#fbbc05] text-2xl shadow-[0_0_22px_rgba(251,188,5,0.55)] transition-[top] duration-100 ease-out md:left-1/2"
+        className="pointer-events-none absolute left-[18px] z-20 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0c0d12] bg-[#fbbc05] text-2xl shadow-[0_0_22px_rgba(251,188,5,0.55)] transition-[top] duration-100 ease-out md:left-1/2"
       >
        <span className="inline-block rotate-[135deg]">🚀</span>
       </div>

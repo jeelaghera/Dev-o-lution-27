@@ -81,7 +81,7 @@ export function PhotoWall() {
     if (!reducedMotion) {
       rotation = gsap.to(ring, {
         rotateY: 360,
-        duration: 32,
+        duration: 28, // seconds per full turn
         repeat: -1,
         ease: "none",
       });
@@ -98,11 +98,14 @@ export function PhotoWall() {
       id="photowall"
       className="relative isolate overflow-hidden px-5 py-12 text-[#f6f3ea] sm:py-32"
     >
-      {/* Ambient lighting */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/15 blur-[140px]" />
+      {/* Ambient lighting: fades to nothing before the section's edges, so it never ends in a hard line */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_closest-side_at_50%_55%,rgba(59,130,246,0.16),rgba(59,130,246,0.06)_55%,transparent)]"
+      />
 
       {/* Heading */}
-      <div className="relative z-10 mx-auto mb-4 max-w-3xl text-center sm:mb-16">
+      <div className="relative z-10 mx-auto mb-3 max-w-3xl text-center sm:mb-6">
         <p className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-[#34a853] sm:text-sm">
           Where ideas meet innovation
         </p>
@@ -121,7 +124,7 @@ export function PhotoWall() {
 
       {/* 3D rotating photo wall */}
       <div
-        className="relative mx-auto flex h-[300px] w-full max-w-6xl items-center justify-center sm:h-[540px]"
+        className="relative mx-auto flex h-[220px] w-full max-w-6xl items-center justify-center sm:h-[320px] lg:h-[350px]"
         style={{ perspective: "1400px" }}
       >
         <div
