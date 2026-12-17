@@ -60,7 +60,13 @@ const TEAMS: { name: string; color: string; className: string; members: string[]
     name: "PR TEAM",
     color: "#34a853",
     className: "",
-    members: [],
+    members: [
+      "Pal Savani",
+      "Manav Patel",
+      "Dhyey Patel",
+      "Tanish Patel",
+      "Foram Patel",
+    ],
   },
   {
     name: "WEBSITE / TECH",

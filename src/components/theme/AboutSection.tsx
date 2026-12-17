@@ -166,12 +166,6 @@ export function AboutSection() {
         />
       </div>
 
-      {/* Backdrop: solid behind the text, fading out towards the edges and corners so the stars show through */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_closest-side_at_center,rgba(66,133,244,0.1),transparent),radial-gradient(ellipse_farthest-side_at_center,#0c0d12_35%,rgba(12,13,18,0.6)_70%,transparent)]"
-      />
-
       <div
         ref={contentRef}
         className="relative mx-auto grid max-w-6xl items-center gap-8 sm:gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20"
